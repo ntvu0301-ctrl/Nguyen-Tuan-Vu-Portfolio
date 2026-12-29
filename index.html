@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NGUYEN TUAN VU</title>
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Bangers (Comic Headings), Space Grotesk (Tech/UI), JetBrains Mono (Code/Stats) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/spidey-board.css">
+  <link rel="stylesheet" href="css/profile-photo.css">
+  <link rel="stylesheet" href="css/spidey-suit.css">
+  <link rel="stylesheet" href="css/scrollbar.css">
+</head>
+<body data-theme="classic" class="min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-black">
+
+  <!-- ========================================================================
+       1. MINIMAL TOP BAR (NO NAVBAR - ONLY BRAND/NAME & THEME SWITCHER)
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 border-b-4 transition-colors duration-300" style="background-color: var(--bg-panel); border-color: var(--border-ink);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-4">
+      
+      <!-- Brand / Name (Clicking returns to Home Landing View) -->
+      <button type="button" data-route="home" class="route-trigger flex items-center gap-3 group text-left cursor-pointer focus:outline-none" aria-label="Return to Home View">
+        <div class="w-11 h-11 flex items-center justify-center rounded-md font-comic text-2xl text-white shadow-[3px_3px_0px_#000] transition-transform group-hover:rotate-6" style="background-color: var(--accent-primary); border: 3px solid var(--border-ink);">
+          <!-- Inline Spider Emblem SVG (Insomniac-style) -->
+          <svg class="h-8 w-auto fill-current" viewBox="50 12 370 620" aria-hidden="true">
+            <polygon points="57,160 206,205 206,222 100,205 190,620"/><polygon points="118,222 206,236 206,250 134,240 184,536"/><polygon points="92,185 112,50 153,20 158,30 130,58 114,185"/><polygon points="130,200 154,70 198,44 203,52 176,80 158,200"/><polygon points="413,160 264,205 264,222 370,205 280,620"/><polygon points="352,222 264,236 264,250 336,240 286,536"/><polygon points="378,185 358,50 317,20 312,30 340,58 356,185"/><polygon points="340,200 316,70 272,44 267,52 294,80 312,200"/><polygon points="207,166 216,178 226,170 244,170 254,178 263,166 270,196 279,262 237,385 193,262 204,196"/>
+          </svg>
+        </div>
+        <div>
+          <span class="font-comic text-2xl sm:text-3xl tracking-wider block leading-none chromatic-text" id="nav-dev-name">NGUYEN TUAN VU</span>
+          <span class="font-mono-code text-xs font-bold uppercase tracking-widest opacity-80" id="nav-universe-tag">[EARTH-616 // ORIGIN ARC]</span>
+        </div>
+      </button>
+
+      <!-- Dimension Theme Switcher Button -->
+      <div class="flex items-center">
+        <button 
+          id="theme-toggle-btn" 
+          type="button"
+          aria-label="Toggle Spider-Verse Dimension Theme"
+          class="px-4 py-2 rounded-md font-comic text-lg sm:text-xl tracking-wider transition-all active:translate-y-1 cursor-pointer flex items-center gap-2"
+          style="background-color: var(--accent-highlight); color: #09090b; border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+          <span id="theme-icon">🕷️</span>
+          <span id="theme-label">EARTH-616: CLASSIC</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. MAIN MULTI-VIEW CONTAINER (SEPARATE PAGES: HOME, ABOUT ME, WORKS)
+       ======================================================================== -->
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 flex-grow flex flex-col justify-center">
+
+    <!-- ======================================================================
+         PAGE 1: LANDING / HOME VIEW (FOCUSED HERO + PORTALS TO ABOUT & WORKS)
+         ====================================================================== -->
+    <section id="view-home" class="page-view relative" aria-label="Home Landing View">
+      <!-- Decorative Corner Web SVG -->
+      <svg class="hidden lg:block absolute -top-8 -right-8 w-44 h-44 pointer-events-none opacity-30 z-0" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2">
+        <path class="web-path" d="M200 0 L0 200 M200 0 L60 200 M200 0 L130 200 M200 0 L200 140 M200 0 L0 120 M200 0 L0 50" />
+        <path class="web-path" d="M160 0 Q150 40 200 40 M120 0 Q105 75 200 80 M80 0 Q60 110 200 120 M40 0 Q20 145 200 160" />
+      </svg>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch relative z-10">
+        
+        <!-- Left Main Hero Panel (7 Cols) -->
+        <div class="lg:col-span-7 comic-panel p-6 sm:p-10 flex flex-col justify-between overflow-hidden">
+          <div>
+            <!-- Top Comic Narrative Caption -->
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-6">
+              <span class="comic-caption px-3 py-1 rounded-sm text-sm sm:text-base">
+                COVER ISSUE // FRESHMAN EDITION
+              </span>
+              <span class="spidey-sense-badge px-3 py-1 rounded-sm font-comic text-base sm:text-lg border-2 border-black bg-red-600 text-white shadow-[3px_3px_0px_#000] select-none">
+                ⚡ SPIDEY-SENSE TINGLING!
+              </span>
+            </div>
+
+            <!-- Profile Photo Slot + Big Comic Title -->
+            <div class="flex flex-col sm:flex-row sm:items-center gap-5 mb-6">
+              <!-- Profile photo: click-to-reveal + comic decorations -->
+              <div class="pfp-wrap relative shrink-0 self-center sm:self-auto p-4">
+                <!-- Offset backing card + halftone -->
+                <div class="pfp-back absolute inset-4 rounded-xl halftone-overlay" aria-hidden="true"></div>
+                <!-- Spinning dashed ring -->
+                <div class="pfp-ring absolute inset-1 rounded-2xl" aria-hidden="true"></div>
+
+                <!-- Web in the top-left corner -->
+                <svg class="pfp-corner-web absolute -top-1 -left-1 w-16 h-16 pointer-events-none" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M2 2 L62 2 M2 2 L2 62 M2 2 L50 50 M2 2 L62 26 M2 2 L26 62"/>
+                  <path d="M16 2 Q14 14 2 16 M32 2 Q28 28 2 32 M48 2 Q42 42 2 48"/>
+                </svg>
+
+                <!-- Tape strips -->
+                <span class="pfp-tape absolute -top-0.5 right-3 w-12 h-4 rotate-[8deg]" aria-hidden="true"></span>
+                <span class="pfp-tape absolute -bottom-0.5 left-3 w-12 h-4 rotate-[8deg]" aria-hidden="true"></span>
+
+                <!-- Viewfinder corners -->
+                <span class="pfp-bracket pfp-bracket-tr" aria-hidden="true"></span>
+                <span class="pfp-bracket pfp-bracket-bl" aria-hidden="true"></span>
+
+                <!-- Sparkles -->
+                <span class="pfp-spark absolute top-1 left-1/2 text-lg" style="animation-delay:0s" aria-hidden="true">✦</span>
+                <span class="pfp-spark absolute bottom-3 -left-0.5 text-sm" style="animation-delay:0.7s" aria-hidden="true">✦</span>
+                <span class="pfp-spark absolute top-1/3 -right-1 text-base" style="animation-delay:1.3s" aria-hidden="true">✦</span>
+
+                <!-- The framed photo (click / Enter / Space to toggle) -->
+                <div id="profile-photo-frame" role="button" tabindex="0" aria-pressed="false" aria-label="Reveal profile photo"
+                     class="pfp-frame relative w-32 h-44 sm:w-36 sm:h-48 overflow-hidden rounded-xl cursor-pointer select-none">
+                <img id="profile-photo" class="hidden w-full h-full object-cover" style="object-position: center 26%;" alt="" />
+                <div id="profile-photo-placeholder" class="absolute inset-0 flex flex-col items-center justify-center gap-2 p-3 text-center" role="img" aria-label="Profile photo placeholder">
+                  <svg class="w-12 h-12 opacity-75" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                    <circle cx="24" cy="16" r="9" stroke="currentColor" stroke-width="3" />
+                    <path d="M7 42c1.8-9 8-13 17-13s15.2 4 17 13" stroke="currentColor" stroke-width="3" stroke-linecap="round" />
+                  </svg>
+                  <span class="font-comic text-xl leading-tight">ADD PROFILE PHOTO</span>
+                  <span class="font-mono-code text-[10px] font-bold">Set profileImageUrl</span>
+                </div>
+                  <!-- Mask cover that splits open -->
+                  <div class="pfp-cover absolute inset-0 z-10" aria-hidden="true">
+                    <div class="pfp-half pfp-half-l halftone-overlay"></div>
+                    <div class="pfp-half pfp-half-r halftone-overlay"></div>
+                    <div class="pfp-cover-label absolute inset-0 flex flex-col items-center justify-center gap-1.5 text-center px-2">
+                      <svg class="h-[68px] w-auto drop-shadow-[2px_2px_0px_#000]" viewBox="30 -8 410 660" aria-hidden="true">
+                        <defs><g id="pfp-spider-shape"><polygon points="57,160 206,205 206,222 100,205 190,620"/><polygon points="118,222 206,236 206,250 134,240 184,536"/><polygon points="92,185 112,50 153,20 158,30 130,58 114,185"/><polygon points="130,200 154,70 198,44 203,52 176,80 158,200"/><polygon points="413,160 264,205 264,222 370,205 280,620"/><polygon points="352,222 264,236 264,250 336,240 286,536"/><polygon points="378,185 358,50 317,20 312,30 340,58 356,185"/><polygon points="340,200 316,70 272,44 267,52 294,80 312,200"/><polygon points="207,166 216,178 226,170 244,170 254,178 263,166 270,196 279,262 237,385 193,262 204,196"/></g></defs>
+                        <use href="#pfp-spider-shape" fill="#09090b" stroke="#09090b" stroke-width="20" stroke-linejoin="round"/>
+                        <use href="#pfp-spider-shape" fill="#ffffff"/>
+                      </svg>
+                      <span class="font-comic text-2xl leading-none text-white" style="text-shadow: 2px 2px 0 #09090b;">CLASSIFIED!</span>
+                      <span class="pfp-hint font-mono-code text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 border-2 border-black" style="background: var(--accent-highlight); color:#09090b;">Click to unmask</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- THWIP burst on reveal -->
+                <span id="pfp-burst" class="pfp-burst font-comic absolute top-1/2 left-1/2 z-20 pointer-events-none px-2 py-0.5 text-2xl border-2 border-black" aria-hidden="true">THWIP!</span>
+
+                <!-- Sticker badge -->
+                <span class="comic-caption absolute -bottom-1 -right-2 z-20 px-2 py-0.5 text-sm rotate-[-6deg] select-none" aria-hidden="true">★ HERO FILE</span>
+              </div>
+              <h1 class="font-comic text-5xl sm:text-7xl lg:text-8xl leading-[0.92] uppercase chromatic-text text-center sm:text-left mb-0" id="hero-headline">
+                [JUNIOR <span style="color: var(--accent-primary);">VIBE</span> CODER]
+              </h1>
+            </div>
+
+            <!-- Short Tagline Speech Bubble -->
+            <div class="speech-bubble p-5 sm:p-6 my-6">
+              <p class="text-base sm:text-lg font-semibold leading-relaxed" id="hero-tagline">
+                "[Just got bitten by the coding bug! Click portal cards to explore]"
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Web Shooter & Quick Contact Action -->
+          <div class="pt-6 flex flex-wrap items-center justify-between gap-4 border-t-3 border-dashed" style="border-color: var(--border-ink);">
+            <button 
+              id="shoot-web-btn"
+              type="button"
+              class="px-5 py-3 rounded-md font-comic text-2xl tracking-wider uppercase border-4 transition-transform active:translate-y-1 cursor-pointer"
+              style="background-color: var(--accent-secondary); color: var(--text-inverse); border-color: var(--border-ink); box-shadow: 5px 5px 0px var(--shadow-ink);">
+              🕸️ SHOOT WEB
+            </button>
+
+            <button 
+              id="copy-email-btn"
+              type="button"
+              class="px-4 py-2.5 rounded-md font-mono-code text-xs sm:text-sm font-bold transition-transform active:translate-y-0.5 cursor-pointer flex items-center gap-2"
+              style="border: 3px solid var(--border-ink); background-color: var(--bg-canvas); box-shadow: 4px 4px 0px var(--shadow-ink);">
+              <span>✉️ <span id="email-text">ntvu0301@gmail.com</span></span>
+              <span id="copy-status" class="uppercase text-[11px] bg-black text-white px-2 py-0.5 rounded-xs">COPY</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right Portal Cards Column (5 Cols: Separate Gateways to About Me & Works) -->
+        <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+          
+          <!-- Portal Card 1: Enter ABOUT ME Page -->
+          <button type="button" data-route="about" class="route-trigger comic-panel p-6 sm:p-7 text-left flex-1 flex flex-col justify-between cursor-pointer group halftone-overlay" style="background-color: var(--accent-primary); color: #ffffff;">
+            <div class="flex justify-between items-start gap-2">
+              <span class="comic-caption px-3 py-1 rounded-sm text-sm">CHAPTER 01</span>
+              <span class="font-comic text-xl px-2.5 py-0.5 rounded-sm border-2 border-black bg-white text-black shadow-[3px_3px_0px_#000] group-hover:rotate-3 transition-transform">
+                ORIGIN & VIBES
+              </span>
+            </div>
+
+            <div class="my-4">
+              <h2 class="font-comic text-4xl sm:text-5xl uppercase tracking-wide drop-shadow-[3px_3px_0px_#000] mb-2">
+                ABOUT ME
+              </h2>
+              <p class="font-mono-code text-xs sm:text-sm font-bold opacity-95">
+                Click category tags to explore with Spidey
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t-2 border-black/30 font-comic text-2xl tracking-wider">
+              <span>OPEN ORIGIN FILE</span>
+              <span class="group-hover:translate-x-2 transition-transform">→</span>
+            </div>
+          </button>
+
+          <!-- Portal Card 2: Enter WORKS Page -->
+          <button type="button" data-route="works" class="route-trigger comic-panel p-6 sm:p-7 text-left flex-1 flex flex-col justify-between cursor-pointer group halftone-overlay" style="background-color: var(--accent-secondary); color: var(--text-inverse);">
+            <div class="flex justify-between items-start gap-2">
+              <span class="comic-caption px-3 py-1 rounded-sm text-sm">CHAPTER 02</span>
+              <span class="font-comic text-xl px-2.5 py-0.5 rounded-sm border-2 border-black bg-yellow-300 text-black shadow-[3px_3px_0px_#000] group-hover:-rotate-3 transition-transform">
+                LABS & BUILDS
+              </span>
+            </div>
+
+            <div class="my-4">
+              <h2 class="font-comic text-4xl sm:text-5xl uppercase tracking-wide mb-2">
+                MY WORKS
+              </h2>
+              <p class="font-mono-code text-xs sm:text-sm font-bold opacity-90">
+                Inspect my coursework labs, personal builds, and creative concepts
+              </p>
+            </div>
+
+            <div class="flex items-center justify-between pt-3 border-t-2 border-current/25 font-comic text-2xl tracking-wider">
+              <span>EXPLORE PROJECTS</span>
+              <span class="group-hover:translate-x-2 transition-transform">→</span>
+            </div>
+          </button>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: ABOUT ME VIEW (CATEGORY LABELS + SPIDER-MAN WEB-DROP BOARD)
+         ====================================================================== -->
+    <section id="view-about" class="page-view hidden space-y-6" aria-label="About Me Page">
+      
+      <!-- Top Page Switcher Controls (No Navbar) -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-4" style="border-color: var(--border-ink);">
+        <button type="button" data-route="home" class="route-trigger px-4 py-2 rounded-md font-comic text-xl tracking-wider uppercase transition-transform active:translate-y-0.5 cursor-pointer" style="background-color: var(--bg-panel); color: var(--text-main); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+          ← BACK TO COVER
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span class="comic-caption px-3 py-1 rounded-sm text-base">CHAPTER 01</span>
+          <h1 class="font-comic text-3xl sm:text-5xl uppercase chromatic-text">ABOUT ME // SECRET IDENTITY</h1>
+        </div>
+
+        <button type="button" data-route="works" class="route-trigger px-4 py-2 rounded-md font-comic text-xl tracking-wider uppercase transition-transform active:translate-y-0.5 cursor-pointer" style="background-color: var(--accent-secondary); color: var(--text-inverse); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+          SWITCH TO WORKS →
+        </button>
+      </div>
+
+      <!-- Interactive Category Labels Selector Bar -->
+      <div class="flex flex-col items-center gap-3">
+        <span class="font-mono-code text-xs font-bold uppercase tracking-wider opacity-80">
+          👇 SELECT A CATEGORY LABEL — SPIDEY WILL DROP THE BOARD!
+        </span>
+        <div id="about-category-tabs" class="flex flex-wrap justify-center gap-3 sm:gap-4" role="tablist" aria-label="About Me Categories">
+          <button type="button" role="tab" aria-selected="true" data-about-cat="origin"
+            class="about-tab-btn px-5 py-2.5 rounded-md font-comic text-xl sm:text-2xl tracking-wider uppercase transition-all cursor-pointer active:translate-y-0.5"
+            style="background-color: var(--accent-highlight); color: #09090b; border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+            📖 ORIGIN STORY
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-about-cat="achievement"
+            class="about-tab-btn px-5 py-2.5 rounded-md font-comic text-xl sm:text-2xl tracking-wider uppercase transition-all cursor-pointer active:translate-y-0.5"
+            style="background-color: var(--bg-panel); color: var(--text-main); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+            🏆 ACHIEVEMENT
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-about-cat="profile"
+            class="about-tab-btn px-5 py-2.5 rounded-md font-comic text-xl sm:text-2xl tracking-wider uppercase transition-all cursor-pointer active:translate-y-0.5"
+            style="background-color: var(--bg-panel); color: var(--text-main); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+            🎓 PROFILE
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-about-cat="hobbies"
+            class="about-tab-btn px-5 py-2.5 rounded-md font-comic text-xl sm:text-2xl tracking-wider uppercase transition-all cursor-pointer active:translate-y-0.5"
+            style="background-color: var(--bg-panel); color: var(--text-main); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+            🎮 HOBBIES & VIBES
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-about-cat="skills"
+            class="about-tab-btn px-5 py-2.5 rounded-md font-comic text-xl sm:text-2xl tracking-wider uppercase transition-all cursor-pointer active:translate-y-0.5"
+            style="background-color: var(--bg-panel); color: var(--text-main); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+            ⚡ SKILLS & TOOLKIT
+          </button>
+        </div>
+      </div>
+
+      <!-- SPIDER-MAN HANGING STAGE (CLIPPED OVERFLOW SO HE DROPS CLEANLY FROM TOP) -->
+      <div class="relative overflow-hidden pt-2 pb-6 px-1 sm:px-4 min-h-[430px] flex justify-center items-start">
+        
+        <!-- Animated Rig: Web Line + Upside-Down Spider-Man SVG + Comic Board -->
+        <div id="spidey-hanging-rig" class="spidey-rig spidey-drop w-full max-w-4xl flex flex-col items-center">
+          
+          <!-- Top Web Line + Hanging Spider-Man SVG Assembly -->
+          <div class="relative flex flex-col items-center select-none pointer-events-none z-20 -mb-5">
+            <!-- Web Splat Anchor at Top Edge -->
+            <div class="w-12 h-3 rounded-full bg-white border-2 border-black shadow-xs -mt-1"></div>
+            
+            <!-- Vertical Web Strand -->
+            <div class="w-1.5 h-16 sm:h-20 bg-white border-x-2 border-black relative">
+              <!-- Tiny web cross-ticks -->
+              <span class="block w-3 h-0.5 bg-black -ml-1 mt-4"></span>
+              <span class="block w-3 h-0.5 bg-black -ml-1 mt-5"></span>
+            </div>
+
+            <!-- Upside-down hanging Spider-Man (Insomniac-style suits: Peter = Advanced Suit in Classic, Miles Morales in Spider-Verse) -->
+            <svg class="spidey-suit-svg w-44 h-40 sm:w-52 sm:h-44 -mt-2" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Legs gripping the web strand -->
+              <path d="M110 10 L76 34 L94 64" class="sm-s-ink" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 10 L76 34 L94 64" class="sm-s-leg" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 10 L144 34 L126 64" class="sm-s-ink" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M110 10 L144 34 L126 64" class="sm-s-leg" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Leg trim (Miles red web-lines) -->
+              <path d="M76 34 L94 64 M144 34 L126 64" class="sm-s-legstripe" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Shoes -->
+              <path d="M110 10 L86 27" class="sm-s-boot" stroke-width="8" stroke-linecap="round"/>
+              <path d="M110 10 L134 27" class="sm-s-boot" stroke-width="8" stroke-linecap="round"/>
+
+              <!-- Torso -->
+              <path d="M90 58 L130 58 L122 106 L98 106 Z" class="sm-f-torso sm-s-ink" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M90 58 L98 58 L101 106 L98 106 Z" class="sm-f-side"/>
+              <path d="M122 58 L130 58 L122 106 L119 106 Z" class="sm-f-side"/>
+              <!-- Large chest spider (white on Peter, red on Miles) -->
+              <g class="sm-s-emblem" stroke-width="2.4" stroke-linecap="round" fill="none">
+                <path d="M107 78 Q99 71 98 62 M107 83 Q97 82 94 75 M108 88 Q101 92 101 100"/>
+                <path d="M113 78 Q121 71 122 62 M113 83 Q123 82 126 75 M112 88 Q119 92 119 100"/>
+              </g>
+              <ellipse cx="110" cy="82" rx="3.4" ry="7.5" class="sm-f-emblem"/>
+              <circle cx="110" cy="92.5" r="2.6" class="sm-f-emblem"/>
+
+              <!-- Arms reaching down to grip the board -->
+              <path d="M92 98 L58 134 L48 164" class="sm-s-ink" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M92 98 L58 134 L48 164" class="sm-s-arm" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M92 98 L58 134 L48 164" class="sm-s-stripe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M128 98 L162 134 L172 164" class="sm-s-ink" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M128 98 L162 134 L172 164" class="sm-s-arm" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M128 98 L162 134 L172 164" class="sm-s-stripe" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Mask head (upside-down) -->
+              <ellipse cx="110" cy="126" rx="19" ry="23" class="sm-f-head sm-s-ink" stroke-width="4"/>
+              <path d="M110 103 L110 149 M91 126 L129 126 M96 112 L124 140 M124 112 L96 140" class="sm-s-web" stroke-width="1.2"/>
+              <!-- Lenses -->
+              <path d="M95 123 C97 134, 106 135, 108 127 C104 123, 99 121, 95 123 Z" fill="#ffffff" class="sm-s-lens" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M125 123 C123 134, 114 135, 112 127 C116 123, 121 121, 125 123 Z" fill="#ffffff" class="sm-s-lens" stroke-width="2.8" stroke-linejoin="round"/>
+
+              <!-- Gloved hands on the board edge -->
+              <rect x="38" y="156" width="20" height="14" rx="5" class="sm-f-glove sm-s-ink" stroke-width="3.5"/>
+              <path d="M43 157 L43 169 M48 157 L48 169 M53 157 L53 169" class="sm-s-gloveline" stroke-width="2"/>
+              <rect x="162" y="156" width="20" height="14" rx="5" class="sm-f-glove sm-s-ink" stroke-width="3.5"/>
+              <path d="M167 157 L167 169 M172 157 L172 169 M177 157 L177 169" class="sm-s-gloveline" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <!-- THE COMIC BOARD HELD BY SPIDER-MAN -->
+          <div id="spidey-board" class="comic-panel-static w-full p-6 sm:p-9 pt-8 relative z-10 halftone-overlay">
+            <!-- Web Corner Reinforcements on Top Left & Right of the Board -->
+            <span class="absolute top-2 left-3 font-comic text-sm px-2 py-0.5 rounded-xs border-2 border-black bg-yellow-300 text-black shadow-[2px_2px_0px_#000]" id="board-badge">
+              FILE #01 // ORIGIN STORY
+            </span>
+            <span class="absolute top-2 right-3 font-mono-code text-xs font-extrabold opacity-75">
+              THWIP! 🕸️
+            </span>
+
+            <!-- Dynamic Category Content Injected Here -->
+            <div id="about-board-content" class="mt-4">
+              <!-- Populated by renderAboutCategory() -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: WORKS / PROJECTS VIEW (SEPARATE PAGE - PROJECT CARDS & MODAL)
+         ====================================================================== -->
+    <section id="view-works" class="page-view hidden space-y-8" aria-label="Works and Projects Page">
+      
+      <!-- Top Page Switcher Controls (No Navbar) -->
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-4" style="border-color: var(--border-ink);">
+        <button type="button" data-route="home" class="route-trigger px-4 py-2 rounded-md font-comic text-xl tracking-wider uppercase transition-transform active:translate-y-0.5 cursor-pointer" style="background-color: var(--bg-panel); color: var(--text-main); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+          ← BACK TO COVER
+        </button>
+
+        <div class="flex items-center gap-3">
+          <span class="comic-caption px-3 py-1 rounded-sm text-base">CHAPTER 02</span>
+          <h1 class="font-comic text-3xl sm:text-5xl uppercase chromatic-text">WORKS // STUDENT BUILDS & LABS</h1>
+        </div>
+
+        <button type="button" data-route="about" class="route-trigger px-4 py-2 rounded-md font-comic text-xl tracking-wider uppercase transition-transform active:translate-y-0.5 cursor-pointer" style="background-color: var(--accent-primary); color: #ffffff; border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+          SWITCH TO ABOUT ME →
+        </button>
+      </div>
+
+      <!-- Project Category Filter Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap gap-2" id="project-filters">
+          <button type="button" data-project-filter="all" class="project-filter-btn px-3.5 py-1 rounded-sm font-comic text-lg border-2 border-black bg-yellow-300 text-black shadow-[2px_2px_0px_#000] cursor-pointer">ALL BUILDS</button>
+          <button type="button" data-project-filter="coursework" class="project-filter-btn px-3.5 py-1 rounded-sm font-comic text-lg border-2 border-black bg-white text-black shadow-[2px_2px_0px_#000] cursor-pointer">COURSEWORK</button>
+          <button type="button" data-project-filter="personal" class="project-filter-btn px-3.5 py-1 rounded-sm font-comic text-lg border-2 border-black bg-white text-black shadow-[2px_2px_0px_#000] cursor-pointer">PERSONAL</button>
+          <button type="button" data-project-filter="concept" class="project-filter-btn px-3.5 py-1 rounded-sm font-comic text-lg border-2 border-black bg-white text-black shadow-[2px_2px_0px_#000] cursor-pointer">CONCEPT</button>
+        </div>
+        <span class="font-mono-code text-xs font-bold px-3 py-1.5 rounded-sm border-2" style="border-color: var(--border-ink); background-color: var(--bg-panel);">
+          CLICK ANY PANEL TO INSPECT BLUEPRINTS
+        </span>
+      </div>
+
+      <!-- Comic Panel Grid for Projects -->
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+        <!-- Project cards injected via JavaScript -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       3. MINIMAL FOOTER
+       ======================================================================== -->
+  <footer class="border-t-4 py-5 mt-8" style="background-color: var(--bg-panel); border-color: var(--border-ink);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3 font-mono-code text-xs sm:text-sm font-bold">
+      <p>© <span id="footer-dev-name">NGUYEN TUAN VU</span> // ALL RIGHTS RESERVED.</p>
+      <p class="uppercase" id="footer-tagline">[WITH GREAT CURIOSITY COMES GREAT CODE]</p>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       4. PROJECT BLUEPRINT MODAL (DETAIL VIEW)
+       ======================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="comic-panel-static max-w-2xl w-full p-6 sm:p-8 relative max-h-[90vh] overflow-y-auto">
+      <!-- Close Button -->
+      <button id="close-modal-btn" type="button" aria-label="Close Project Details"
+        class="absolute top-4 right-4 w-10 h-10 rounded-md font-comic text-2xl flex items-center justify-center cursor-pointer"
+        style="background-color: var(--accent-primary); color: #fff; border: 3px solid var(--border-ink); box-shadow: 3px 3px 0px var(--shadow-ink);">
+        ✕
+      </button>
+
+      <span id="modal-issue-tag" class="comic-caption px-3 py-1 rounded-sm text-sm inline-block mb-3">ISSUE #01</span>
+      <h3 id="modal-title" class="font-comic text-4xl sm:text-5xl uppercase chromatic-text mb-3">PROJECT TITLE</h3>
+      
+      <!-- Visual Preview Banner -->
+      <div id="modal-banner" class="w-full h-44 sm:h-52 rounded-md border-4 mb-5 flex items-center justify-center halftone-overlay relative overflow-hidden" style="border-color: var(--border-ink); background-color: var(--accent-secondary);">
+        <span id="modal-emoji" class="text-7xl drop-shadow-[4px_4px_0px_#000]">🕸️</span>
+        <span id="modal-sfx" class="absolute bottom-3 right-3 bg-yellow-300 text-black font-comic text-xl px-3 py-0.5 rounded-xs border-2 border-black -rotate-3">POW!</span>
+      </div>
+
+      <p id="modal-description" class="text-base leading-relaxed mb-5"></p>
+
+      <!-- Tech Stack Tags -->
+      <div class="mb-6">
+        <h4 class="font-mono-code text-xs font-bold uppercase mb-2 opacity-80">WEB-FLUID FORMULA (TECH STACK):</h4>
+        <div id="modal-tech" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Action Links -->
+      <div class="flex flex-wrap gap-4 pt-2 border-t-3 border-dashed" style="border-color: var(--border-ink);">
+        <a id="modal-live-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-5 py-2.5 rounded-md font-comic text-xl tracking-wider uppercase"
+           style="background-color: var(--accent-primary); color: #fff; border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+          LAUNCH
+        </a>
+        <a id="modal-repo-link" href="#" target="_blank" rel="noopener noreferrer"
+           class="px-5 py-2.5 rounded-md font-comic text-xl tracking-wider uppercase"
+           style="background-color: var(--bg-canvas); color: var(--text-main); border: 3px solid var(--border-ink); box-shadow: 4px 4px 0px var(--shadow-ink);">
+          INSPECT SOURCE CODE
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Web-Shooter Overlay Canvas (Triggered by "Shoot Web" button) -->
+  <canvas id="web-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Scripts: content data first, then features, main.js last -->
+  <script src="data/config.js"></script>
+  <script src="data/origin.js"></script>
+  <script src="data/achievements.js"></script>
+  <script src="data/profile.js"></script>
+  <script src="data/hobbies.js"></script>
+  <script src="data/skills.js"></script>
+  <script src="data/projects.js"></script>
+  <script src="js/profile-photo.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/works.js"></script>
+  <script src="js/contact.js"></script>
+  <script src="js/web-shooter.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
