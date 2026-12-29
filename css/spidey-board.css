@@ -1,0 +1,54 @@
+/* ==========================================================================
+   5. SPIDER-MAN WEB-DROP BOARD TRANSITION (ABOUT ME CATEGORIES)
+   ========================================================================== */
+.spidey-rig {
+  transform-origin: top center;
+  will-change: transform, opacity;
+}
+
+/* Pull board back up to the ceiling when switching categories */
+.spidey-retract {
+  animation: spideyPullUp 0.28s cubic-bezier(0.55, 0.06, 0.68, 0.19) forwards;
+}
+@keyframes spideyPullUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-130%) rotate(-3deg);
+  }
+}
+
+/* Drop Spider-Man + Board down from the top on a web line with spring bounce */
+.spidey-drop {
+  animation: spideyDropDown 0.72s cubic-bezier(0.22, 1.35, 0.36, 1) forwards;
+}
+@keyframes spideyDropDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-130%) rotate(4deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(16px) rotate(-1.5deg);
+  }
+  80% {
+    transform: translateY(-6px) rotate(0.8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Subtle idle web-swing sway after landing */
+.spidey-sway {
+  animation: spideyIdleSway 4.5s ease-in-out infinite;
+}
+@keyframes spideyIdleSway {
+  0%, 100% { transform: rotate(0deg); }
+  35% { transform: rotate(0.6deg); }
+  70% { transform: rotate(-0.6deg); }
+}

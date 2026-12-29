@@ -1,0 +1,31 @@
+/* ==========================================================================
+   SPIDER-MAN SUIT COLORS (INSOMNIAC-STYLE)
+   Classic = Peter Parker / Advanced Suit | Spider-Verse = Miles Morales suit
+   ========================================================================== */
+:root, [data-theme="classic"] {
+  --sm-head: #e11d48;  --sm-torso: #e11d48; --sm-side: #1d4ed8;
+  --sm-arm: #e11d48;   --sm-leg: #1d4ed8;   --sm-glove: #e11d48; --sm-boot: #e11d48;
+  --sm-emblem: #ffffff; --sm-stripe: #ffffff; --sm-legstripe: transparent;
+  --sm-web: #09090b;   --sm-web-op: 0.45;   --sm-lens: #09090b;
+  --sm-gloveline: #09090b; --sm-ink: #09090b;
+  --sm-glow: drop-shadow(4px 4px 0px rgba(0,0,0,0.65));
+}
+[data-theme="spiderverse"] {
+  --sm-head: #14121f;  --sm-torso: #14121f; --sm-side: #ff2a3d;
+  --sm-arm: #14121f;   --sm-leg: #14121f;   --sm-glove: #14121f; --sm-boot: #ff2a3d;
+  --sm-emblem: #ff2a3d; --sm-stripe: #ff2a3d; --sm-legstripe: #ff2a3d;
+  --sm-web: #ff2a3d;   --sm-web-op: 0.85;   --sm-lens: #ff2a3d;
+  --sm-gloveline: #ff2a3d; --sm-ink: #05040d;
+  --sm-glow: drop-shadow(0 0 5px rgba(255,0,127,0.8)) drop-shadow(3px 3px 0px rgba(0,240,255,0.55));
+}
+.spidey-suit-svg { filter: var(--sm-glow); }
+.spidey-suit-svg [class*="sm-"] { transition: fill 0.35s ease, stroke 0.35s ease; }
+.sm-f-head { fill: var(--sm-head); }   .sm-f-torso { fill: var(--sm-torso); }
+.sm-f-side { fill: var(--sm-side); }   .sm-f-glove { fill: var(--sm-glove); }
+.sm-f-emblem { fill: var(--sm-emblem); }
+.sm-s-ink { stroke: var(--sm-ink); }   .sm-s-arm { stroke: var(--sm-arm); }
+.sm-s-leg { stroke: var(--sm-leg); }   .sm-s-boot { stroke: var(--sm-boot); }
+.sm-s-stripe { stroke: var(--sm-stripe); } .sm-s-legstripe { stroke: var(--sm-legstripe); }
+.sm-s-emblem { stroke: var(--sm-emblem); } .sm-s-lens { stroke: var(--sm-lens); }
+.sm-s-gloveline { stroke: var(--sm-gloveline); }
+.sm-s-web { stroke: var(--sm-web); opacity: var(--sm-web-op); }
